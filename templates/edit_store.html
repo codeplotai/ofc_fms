@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Store Entry</title>
+</head>
+<body>
+
+<h2>Edit Store Entry</h2>
+
+<form method="POST">
+
+Date:
+<input type="date" name="transaction_date" value="{{ record[1] }}"><br><br>
+
+Maintenance Order:
+<input type="text" name="maintenance_order" value="{{ record[2] }}"><br><br>
+
+Docket ID:
+<input type="text" name="docket_id" value="{{ record[3] }}"><br><br>
+
+Notification No:
+<input type="text" name="notification_no" value="{{ record[4] }}"><br><br>
+
+Cable Type:
+<select name="cable_type">
+    <option value="4F" {% if record[5]=='4F' %}selected{% endif %}>4F</option>
+    <option value="24F" {% if record[5]=='24F' %}selected{% endif %}>24F</option>
+    <option value="48F" {% if record[5]=='48F' %}selected{% endif %}>48F</option>
+    <option value="96F" {% if record[5]=='96F' %}selected{% endif %}>96F</option>
+</select><br><br>
+
+Cable Util:
+<input type="number" name="cable_util" value="{{ record[6] }}"><br><br>
+
+PLB Issue:
+<input type="number" name="plb_issue" value="{{ record[7] }}"><br><br>
+
+SJC Issue:
+<input type="number" name="sjc_issue" value="{{ record[8] }}"><br><br>
+
+<button type="submit">Update</button>
+
+</form>
+
+<br>
+<a href="/store">Cancel</a>
+
+</body>
+</html>

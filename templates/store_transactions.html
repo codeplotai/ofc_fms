@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Store Transactions</title>
+</head>
+<body>
+
+<h2>Store Transactions</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Date</th>
+    <th>Entry Type</th>
+    <th>Material</th>
+    <th>Quantity</th>
+    <th>IN/OUT</th>
+    <th>Action</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r[0] }}</td>
+    <td>{{ r[1] }}</td>
+    <td>{{ r[2] }}</td>
+    <td>{{ r[6] }}</td>
+    <td>{{ r[7] }}</td>
+    <td>{{ r[8] }}</td>
+    <td>
+        <a href="/delete_store/{{ r[0] }}"
+           onclick="return confirm('Delete this entry?')">
+           Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/store">Back to Store</a>
+
+</body>
+</html>

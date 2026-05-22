@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Docket</title>
+</head>
+<body>
+
+<h2>Edit Docket</h2>
+
+<form method="POST">
+
+Docket No:
+<input type="number" name="docket_no" value="{{ record[1] }}" required><br><br>
+
+Fault Date:
+<input type="date" name="fault_date" value="{{ record[2] }}"><br><br>
+
+Tracked Route:
+<input type="text" name="tracked_route" value="{{ record[3] }}"><br><br>
+
+Tracked RID:
+<input type="text" name="tracked_rid" value="{{ record[4] }}"><br><br>
+
+Tracked:
+<select name="prajwal_track">
+    <option value="Yes" {% if record[5]=='Yes' %}selected{% endif %}>Yes</option>
+    <option value="No" {% if record[5]=='No' %}selected{% endif %}>No</option>
+</select><br><br>
+
+Fault Distance:
+<input type="number" step="0.01" name="fault_distance" value="{{ record[6] }}"><br><br>
+
+Cable Type:
+<select name="cable_type">
+    <option value="4F" {% if record[7]=='4F' %}selected{% endif %}>4F</option>
+    <option value="24F" {% if record[7]=='24F' %}selected{% endif %}>24F</option>
+    <option value="48F" {% if record[7]=='48F' %}selected{% endif %}>48F</option>
+    <option value="96F" {% if record[7]=='96F' %}selected{% endif %}>96F</option>
+</select><br><br>
+
+Cable Util:
+<input type="number" name="cable_util" value="{{ record[8] }}"><br><br>
+
+PLB Util:
+<input type="number" name="plb_util" value="{{ record[9] }}"><br><br>
+
+SJC Util:
+<input type="number" name="sjc_util" value="{{ record[10] }}"><br><br>
+
+Fault Latitude:
+<input type="text" name="fault_latitude" value="{{ record[11] }}"><br><br>
+
+Fault Longitude:
+<input type="text" name="fault_longitude" value="{{ record[12] }}"><br><br>
+
+Affected Systems:
+<input type="text" name="affected_systems" value="{{ record[13] }}"><br><br>
+
+System ID:
+<input type="text" name="system_id" value="{{ record[14] }}"><br><br>
+
+Reason:
+<input type="text" name="reason_note" value="{{ record[15] }}"><br><br>
+
+<button type="submit">Update Docket</button>
+
+</form>
+
+<br>
+<a href="/docket">Cancel</a>
+
+</body>
+</html>

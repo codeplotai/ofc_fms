@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dockets</title>
+</head>
+<body>
+
+<h2>Create Docket</h2>
+
+<form method="POST">
+
+Docket No:
+<input type="number" name="docket_no" required><br><br>
+
+Fault Date:
+<input type="date" name="fault_date"><br><br>
+
+Tracked Route:
+<input type="text" name="tracked_route"><br><br>
+
+Tracked RID:
+<input type="text" name="tracked_rid"><br><br>
+
+Tracked:
+<select name="prajwal_track">
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+</select><br><br>
+
+Fault Distance:
+<input type="number" step="0.01" name="fault_distance"><br><br>
+
+Cable Type:
+<select name="cable_type">
+    <option value="4F">4F</option>
+    <option value="24F">24F</option>
+    <option value="48F">48F</option>
+    <option value="96F">96F</option>
+</select><br><br>
+
+Cable Util:
+<input type="number" name="cable_util"><br><br>
+
+PLB Util:
+<input type="number" name="plb_util"><br><br>
+
+SJC Util:
+<input type="number" name="sjc_util"><br><br>
+
+Fault Latitude:
+<input type="text" name="fault_latitude"><br><br>
+
+Fault Longitude:
+<input type="text" name="fault_longitude"><br><br>
+
+Affected Systems:
+<input type="text" name="affected_systems"><br><br>
+
+System ID:
+<input type="text" name="system_id"><br><br>
+
+Reason:
+<input type="text" name="reason_note"><br><br>
+
+<button type="submit">Save Docket</button>
+
+</form>
+
+<hr>
+
+<h3>Saved Dockets</h3>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Docket No</th>
+    <th>Date</th>
+    <th>Route</th>
+    <th>CableType</th>
+    <th>Cable Length</th>
+    <th>PLB</th>
+    <th>SJC</th>
+    <th>Action</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r[0] }}</td>
+    <td>{{ r[1] }}</td>
+    <td>{{ r[2] }}</td>
+    <td>{{ r[3] }}</td>
+    <td>{{ r[4] }}</td>
+    <td>{{ r[5] }}</td>
+    <td>{{ r[6] }}</td>
+    <td>{{ r[7] }}</td>
+    <td>
+        <a href="/edit_docket/{{ r[0] }}">Edit</a> |
+        <a href="/delete_docket/{{ r[0] }}"
+           onclick="return confirm('Delete this docket?')">
+           Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/">Home</a>
+
+</body>
+</html>
